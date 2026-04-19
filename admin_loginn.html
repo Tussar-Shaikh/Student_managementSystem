@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Font Awesome for eye icon -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* General Body Style */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1920&q=90') center/cover no-repeat;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+    margin: 0;
+}
+
+/* Dark overlay for background */
+body::before {
+    content: "";
+    position: absolute; 
+    top: 0; 
+    left: 0;
+    width: 100%; 
+    height: 100%;
+    background: rgba(0,0,0,0.55);
+    z-index: 0;
+}
+
+/* Navigation bar */
+.navbar {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 2;
+    background: rgba(255,255,255,0.8);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #2575fc;
+}
+
+/* Login Box */
+.login-box {
+    position: relative;
+    z-index: 1;
+    background: rgba(255,255,255,0.9);
+    padding: 40px 50px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    width: 350px;
+    margin-top: 80px; /* to avoid overlapping with navbar */
+}
+
+/* Headings */
+h2 { 
+    text-align: center; 
+    margin-bottom: 25px; 
+    color: #333;
+}
+
+/* Form Inputs */
+input[type="text"], 
+input[type="password"] {
+    width: 100%; 
+    padding: 10px; 
+    margin-top: 5px; 
+    border-radius: 6px; 
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+/* Password Wrapper */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 42px; /* Space for the eye icon */
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #666;
+    font-size: 16px;
+    display: none; /* Hidden by default */
+}
+
+/* Submit Button */
+input[type="submit"] {
+    width: 100%; 
+    padding: 12px; 
+    margin-top: 20px; 
+    border: none; 
+    border-radius: 50px;
+    background: linear-gradient(45deg, #6a11cb, #2575fc); 
+    color: #fff; 
+    font-weight: bold; 
+    cursor: pointer;
+    transition: 0.3s;
+}
+input[type="submit"]:hover { 
+    transform: scale(1.05); 
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<div class="navbar">
+    <div class="logo">
+        <a href="First.html">Home</a>
+    </div>
+</div>
+
+<!-- Admin Login Form -->
+<form action="admin_loginnn.php" method="post" class="login-box">
+    <h2>Admin Login</h2>
+    
+    <label for="username">Username:</label>
+    <input type="text" name="username" id="username" required />
+    
+    <label for="password">Password:</label>
+    <div class="password-wrapper">
+        <input type="password" name="password" id="password" required />
+        <i class="fa-solid fa-eye toggle-password" id="togglePassword"></i>
+    </div>
+    
+    <input type="submit" value="Login" />
+</form>
+
+</body>
+</html>

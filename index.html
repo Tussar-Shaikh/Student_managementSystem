@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Registration</title>
+  <style>
+    /* Basic Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url('image4.jpg') no-repeat center center/cover; /* Local image */
+      position: relative;
+      margin: 0;
+    }
+
+    /* Dark overlay */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.45); /* Slightly lighter overlay for readability */
+      z-index: 0;
+    }
+
+    form {
+      position: relative;
+      z-index: 1;
+      background: rgba(255,255,255,0.95); /* Slightly opaque white */
+      padding: 40px 50px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+      width: 350px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      color: #555;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    /* Password wrapper for icon */
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper input {
+      padding-right: 40px; /* Space for eye icon */
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 18px;
+      color: #666;
+    }
+
+    input[type="submit"], .back-btn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 50px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    input[type="submit"] {
+      background: linear-gradient(45deg, #6a11cb, #2575fc);
+      color: #fff;
+    }
+
+    input[type="submit"]:hover {
+      transform: scale(1.05);
+    }
+
+    .back-btn {
+      background: #ccc;
+      color: #333;
+      text-align: center;
+      text-decoration: none;
+      display: block;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 50px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      background: #bbb;
+    }
+
+    /* Responsive */
+    @media(max-width: 400px){
+      form {
+        width: 90%;
+        padding: 30px 20px;
+      }
+    }
+  </style>
+
+  <!-- Font Awesome for Eye Icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+  <form action="submit.php" method="post">
+    <h2>Student Registration Form</h2>
+
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" required />
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required />
+
+    <label for="course">Select Course:</label>
+    <select id="course" name="course" required>
+      <option value="">-- Select a Course --</option>
+      <option value="Web Development">Web Development</option>
+      <option value="Database Management">Database Management</option>
+      <option value="Data Structures">Data Structures</option>
+      <option value="Operating Systems">Operating Systems</option>
+      <option value="Computer Networks">Computer Networks</option>
+      <option value="Artificial Intelligence">Artificial Intelligence</option>
+      <option value="Machine Learning">Machine Learning</option>
+      <option value="Cyber Security">Cyber Security</option>
+      <option value="Engineering Ethics">Engineering Ethics</option>
+    </select>
+
+    <label for="password">Set Password:</label>
+    <div class="password-wrapper">
+      <input type="password" id="password" name="password" required />
+    </div>
+
+    <input type="submit" value="Register" />
+    <a href="login.html" class="back-btn">Back to Login</a>
+  </form>
+</body>
+</html>
